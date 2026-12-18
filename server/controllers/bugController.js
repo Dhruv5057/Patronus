@@ -33,6 +33,15 @@ const createBug = async (req, res) => {
     if (req.user.role === "admin") {
       query = {};
     }
+    else if (req.user.role === "developer") {
+      query = {
+        $or: [
+          { assignedTo: req.user._id },
+          { assignedTo: { $exists: false } },
+          { assignedTo: null }
+        ]
+      }
+    };
 
     const bugs = await Bug.find(query);
 
