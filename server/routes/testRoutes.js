@@ -3,6 +3,7 @@ import { signUp, login, refreshAccessToken, logout } from "../controllers/authCo
 import { authMiddleware } from "../middleware/authMiddleware.js";
 import authorize from "../middleware/authorize.js";
 import { createBug, getBugs } from "../controllers/bugController.js";
+import { getDevelopers } from "../controllers/userController.js";
 
 const router = express.Router();
 
@@ -25,6 +26,11 @@ router.post("/refresh", refreshAccessToken);
 router.post("/logout", logout); 
 router.post("/bugs", authMiddleware, createBug);
 router.get("/bugs", authMiddleware, getBugs);
-
+router.get(
+  "/developers",
+  authMiddleware,
+  authorize("admin", "tester"),
+  getDevelopers
+);
 
 export default router;
