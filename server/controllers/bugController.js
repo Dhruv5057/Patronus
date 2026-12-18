@@ -23,4 +23,20 @@ const createBug = async (req, res) => {
   }
 };
 
-export { createBug };
+const getBugs = async (req, res) => {
+  try {
+    const bugs = await Bug.find({
+      createdBy: req.user._id
+    });
+
+    res.status(200).json(bugs);
+
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to fetch bugs",
+      error: error.message
+    });
+  }
+};
+
+export { createBug, getBugs };
