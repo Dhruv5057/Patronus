@@ -23,11 +23,18 @@ const createBug = async (req, res) => {
   }
 };
 
-const getBugs = async (req, res) => {
+
+  const getBugs = async (req, res) => {
   try {
-    const bugs = await Bug.find({
+    let query = {
       createdBy: req.user._id
-    });
+    };
+
+    if (req.user.role === "admin") {
+      query = {};
+    }
+
+    const bugs = await Bug.find(query);
 
     res.status(200).json(bugs);
 
@@ -38,5 +45,7 @@ const getBugs = async (req, res) => {
     });
   }
 };
+  
+
 
 export { createBug, getBugs };
