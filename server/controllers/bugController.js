@@ -3,11 +3,19 @@ import User from "../models/userModel.js";
 
 
 
+
 const createBug = async (req, res) => {
   try {
     const { title, description, severity, assignedTo } = req.body;
 
     if (assignedTo) {
+
+      if (!mongoose.isObjectIdOrHexString(assignedTo)) {
+        return res.status(400).json({
+          message: "Invalid developer ID"
+        });
+      }
+
       const developer = await User.findOne({
         _id: assignedTo,
         role: "developer"
