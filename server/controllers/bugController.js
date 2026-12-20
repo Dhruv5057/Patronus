@@ -1,13 +1,30 @@
 import Bug from "../models/bugModel.js";
+import User from "../models/userModel.js";
+
+
 
 const createBug = async (req, res) => {
   try {
-    const { title, description, severity } = req.body;
+    const { title, description, severity, assignedTo } = req.body;
+
+    if (assignedTo) {
+      const developer = await User.findOne({
+        _id: assignedTo,
+        role: "developer"
+      });
+
+      if (!developer) {
+        return res.status(400).json({
+          message: "Invalid developer assignment"
+        });
+      }
+    }
 
     const bug = await Bug.create({
       title,
       description,
       severity,
+      assignedTo: assignedTo || null,
       createdBy: req.user._id
     });
 
@@ -15,6 +32,7 @@ const createBug = async (req, res) => {
       message: "Bug created successfully",
       bug
     });
+
   } catch (error) {
     res.status(500).json({
       message: "Failed to create bug",
@@ -23,8 +41,7 @@ const createBug = async (req, res) => {
   }
 };
 
-
-  const getBugs = async (req, res) => {
+const getBugs = async (req, res) => {
   try {
     let query = {
       createdBy: req.user._id
