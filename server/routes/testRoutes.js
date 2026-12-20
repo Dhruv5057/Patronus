@@ -24,7 +24,12 @@ router.post("/signup", signUp);
 router.post("/login", login);
 router.post("/refresh", refreshAccessToken);
 router.post("/logout", logout); 
-router.post("/bugs", authMiddleware, createBug);
+router.post(
+  "/bugs",
+  authMiddleware,
+  authorize("admin", "tester"),
+  createBug
+);
 router.get("/bugs", authMiddleware, getBugs);
 router.get(
   "/developers",
