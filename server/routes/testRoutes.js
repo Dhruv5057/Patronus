@@ -2,7 +2,7 @@ import express from "express";
 import { signUp, login, refreshAccessToken, logout } from "../controllers/authController.js";
 import { authMiddleware } from "../middleware/authMiddleware.js";
 import authorize from "../middleware/authorize.js";
-import { createBug, getBugs } from "../controllers/bugController.js";
+import { createBug, getBugs, updateBug } from "../controllers/bugController.js";
 import { getDevelopers } from "../controllers/userController.js";
 
 const router = express.Router();
@@ -31,6 +31,7 @@ router.post(
   createBug
 );
 router.get("/bugs", authMiddleware, getBugs);
+router.put("/bugs/:id", authMiddleware, updateBug);
 router.get(
   "/developers",
   authMiddleware,
