@@ -68,7 +68,9 @@ const getBugs = async (req, res) => {
       }
     };
 
-    const bugs = await Bug.find(query);
+    const bugs = await Bug.find(query)
+  .populate("createdBy", "_id name role")
+  .populate("assignedTo", "_id name role");
 
     res.status(200).json(bugs);
 
